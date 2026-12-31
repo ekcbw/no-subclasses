@@ -1,9 +1,7 @@
 import builtins,weakref
 from collections import deque
 from warnings import warn
-from pyobject import set_type_subclasses
-try:import pydetour
-except (ImportError, AttributeError):pydetour = None
+from pyobject import set_type_subclasses,redirect_function
 
 __all__ = ["hack_class","hack_all_classes","init_build_class_hook",
            "init_type_hook","init"]
@@ -56,13 +54,13 @@ def init_build_class_hook():
 
 def init_type_hook():
     def _type(arg,bases=None,dct=None):
-        nonlocal unhook_func
+        nonlocal restore_func
         if bases is None and dct is None:
             return arg.__class__
         else:
-            unhook_func()
+            restore_func()
             result = type(arg,bases,dct)
-            unhook_func = pydetour.hook(type, lambda hookee:_type)
+            restore_func = redirect_function(type, _type)
             for cls in result.__mro__:
                 if cls is result:continue
                 hack_class(cls)
@@ -72,16 +70,13 @@ def init_type_hook():
             raise TypeError(f"type.__new__: {type_} is not a subtype of type")
         return _type(arg,bases,dct)
 
-    unhook_func = pydetour.hook(type, lambda hookee:_type)
-    pydetour.hook(type.__new__, lambda hookee:_type_new)
+    restore_func = redirect_function(type, _type)
+    redirect_function(type.__new__, _type_new)
 
 def init():
     hack_all_classes()
     init_build_class_hook()
-    if pydetour:
-        try:init_type_hook()
-        except Exception as err:
-            warn(f"""Failed to initialize hooks for type() and type.__new__() \
-with pydetour: {err} ({type(err).__name__})""")
-    else:
-        warn("Install pydetour to hook type() and type.__new__() for better effects")
+    try:init_type_hook()
+    except Exception as err:
+        warn(f"""Failed to initialize hooks for type() and type.__new__() \
+with pyobject.redirect_function: {err} ({type(err).__name__})""")

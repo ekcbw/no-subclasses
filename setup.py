@@ -35,12 +35,12 @@ setup(
     packages=['no_subclasses'],
     keywords=["subclasses","exec","eval","sandbox","security",
               "environment"],
+    license="MIT",
     classifiers=[
         "Programming Language :: Python",
         "Topic :: Utilities",
         "Topic :: Security",
-        "Topic :: Software Development :: Libraries :: Python Modules",
-        "License :: OSI Approved :: MIT License"
+        "Topic :: Software Development :: Libraries :: Python Modules"
     ],
-    install_requires=["pyobject","pydetour"],
+    install_requires=["pyobject>=1.3.6"],
 )

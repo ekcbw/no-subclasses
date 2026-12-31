@@ -44,7 +44,7 @@ Python的`__subclasses__()`默认几乎可以包含任何的类。启用`no_subc
 <br></br>
 
 - `init_build_class_hook()`: 修改内置的`__build_class__`函数，使得执行`class`语句时不会再次修改`__subclasses__()`列表，不需要重新调用`hack_class()`。
-- `init_type_hook()`: 修改内置的`type()`和`type.__new__()`，使得调用`type()`乃至`type.__new__()`时不会再次修改`__subclasses__()`，不需要重新调用`hack_class()`。(需要`pydetour`库)
+- `init_type_hook()`: 修改内置的`type()`和`type.__new__()`，使得调用`type()`乃至`type.__new__()`时不会再次修改`__subclasses__()`，不需要重新调用`hack_class()`。(需要`pyobject.redirect_function()`)
 - **`init()`**: 初始化整个`no_subclasses`库，一并调用`hack_all_classes`、`init_build_class_hook`和`init_type_hook`。**（推荐使用）**
 
 ## 实现原理

@@ -48,7 +48,7 @@ Additionally, the library provides secure `exec` and `eval` functions, which can
 <br></br>
 
 - `init_build_class_hook()`: Modifies the built-in `__build_class__` function so that executing a `class` statement does not modify the `__subclasses__()` list again, eliminating the need to re-call `hack_class()`.
-- `init_type_hook()`: Modifies the built-in `type()` and `type.__new__()` so that calling `type()` or `type.__new__()` does not modify the `__subclasses__()` list again, eliminating the need to re-call `hack_class()`. (Requires `pydetour` library)
+- `init_type_hook()`: Modifies the built-in `type()` and `type.__new__()` so that calling `type()` or `type.__new__()` does not modify the `__subclasses__()` list again, eliminating the need to re-call `hack_class()`. (Requires `pyobject.redirect_function()`)
 - **`init()`**: Initializes the entire `no_subclasses` library, calling `hack_all_classes`, `init_build_class_hook`, and `init_type_hook` together. **（Recommended）**
 
 ## Implementation Principle
